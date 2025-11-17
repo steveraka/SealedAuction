@@ -1,0 +1,33 @@
+{
+  "name": "sealed-auction",
+  "version": "1.0.0",
+  "description": "Privacy-preserving sealed bid auction with Fully Homomorphic Encryption",
+  "scripts": {
+    "compile": "hardhat compile",
+    "deploy": "hardhat run scripts/deploy.js --network sepolia",
+    "test": "hardhat test"
+  },
+  "keywords": [
+    "FHE",
+    "auction",
+    "sealed-bid",
+    "privacy",
+    "zama",
+    "fhEVM"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@fhevm/solidity": "^0.9.1",
+    "@zama-fhe/relayer-sdk": "^0.3.0-5",
+    "dotenv": "^16.4.5",
+    "ethers": "^6.13.4"
+  },
+  "devDependencies": {
+    "@fhevm/hardhat-plugin": "0.3.0-1",
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "chai": "^4.3.10",
+    "hardhat": "^2.26.3",
+    "mocha": "^10.2.0"
+  }
+}
