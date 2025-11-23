@@ -1,0 +1,10 @@
+{
+  "network": "sepolia",
+  "chainId": "11155111",
+  "deployer": "0xA05d6F01F49f118E07d50762C3A21040a5F53311",
+  "contract": "0xE64Cd60b48F2D80a0c297b3d5660A20E1FD80Ab8",
+  "platformOwner": "0xA05d6F01F49f118E07d50762C3A21040a5F53311",
+  "platformFeePercent": "2",
+  "timestamp": "2025-11-26T03:50:15.761Z",
+  "blockNumber": 9708220
+}
