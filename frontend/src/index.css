@@ -1,0 +1,386 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Cyberpunk Color System */
+    --crypto-violet: 270 80% 60%;
+    --crypto-gold: 45 100% 55%;
+    --crypto-cyan: 190 95% 55%;
+    --crypto-magenta: 330 85% 60%;
+    --crypto-emerald: 160 85% 50%;
+
+    /* Semantic Colors */
+    --background: 240 15% 8%;
+    --foreground: 0 0% 98%;
+    --card: 240 12% 12%;
+    --card-foreground: 0 0% 98%;
+    --primary: 270 80% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 10% 20%;
+    --secondary-foreground: 0 0% 90%;
+    --muted: 240 8% 18%;
+    --muted-foreground: 240 5% 60%;
+    --accent: 330 85% 60%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 85% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 10% 25%;
+    --input: 240 10% 20%;
+    --ring: 270 80% 60%;
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-feature-settings: 'cv11', 'ss01';
+    font-variation-settings: 'opsz' 32;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -20%,
+        hsl(var(--crypto-violet) / 0.15), transparent),
+      radial-gradient(ellipse 60% 40% at 80% 100%,
+        hsl(var(--crypto-magenta) / 0.1), transparent),
+      radial-gradient(ellipse 50% 50% at 20% 80%,
+        hsl(var(--crypto-cyan) / 0.08), transparent),
+      hsl(var(--background));
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  /* Glass Morphism Card */
+  .glass-card {
+    @apply relative overflow-hidden;
+    @apply bg-gradient-to-br from-white/[0.07] to-white/[0.02];
+    @apply backdrop-blur-2xl backdrop-saturate-150;
+    @apply border border-white/10;
+    @apply shadow-[0_8px_32px_rgba(0,0,0,0.4)];
+    border-radius: var(--radius);
+  }
+
+  .glass-card::before {
+    content: '';
+    @apply absolute inset-0 opacity-0 transition-opacity duration-500 pointer-events-none;
+    background: radial-gradient(
+      600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+      hsl(var(--crypto-violet) / 0.15),
+      transparent 40%
+    );
+  }
+
+  .glass-card:hover::before {
+    @apply opacity-100;
+  }
+
+  /* Neon Button */
+  .neon-btn {
+    @apply relative overflow-hidden;
+    @apply bg-gradient-to-r from-violet-600 via-fuchsia-600 to-pink-600;
+    @apply text-white font-bold;
+    @apply rounded-xl border-2 border-violet-400/50;
+    @apply shadow-[0_0_30px_rgba(168,85,247,0.5)];
+    @apply transition-all duration-300;
+    @apply px-8 py-4 text-lg;
+  }
+
+  .neon-btn::before {
+    content: '';
+    @apply absolute inset-0;
+    @apply bg-gradient-to-r from-transparent via-white/30 to-transparent;
+    @apply translate-x-[-200%];
+    @apply transition-transform duration-700;
+  }
+
+  .neon-btn:hover {
+    @apply shadow-[0_0_50px_rgba(168,85,247,0.8)];
+    @apply scale-105;
+  }
+
+  .neon-btn:hover::before {
+    @apply translate-x-[200%];
+  }
+
+  .neon-btn:active {
+    @apply scale-95;
+  }
+
+  /* Encrypted Text Effect */
+  .encrypted-text {
+    @apply font-mono text-violet-400;
+    @apply relative;
+    animation: cipher-flicker 3s infinite;
+    text-shadow:
+      0 0 10px hsl(var(--crypto-violet) / 0.8),
+      0 0 20px hsl(var(--crypto-violet) / 0.5),
+      0 0 30px hsl(var(--crypto-violet) / 0.3);
+  }
+
+  @keyframes cipher-flicker {
+    0%, 100% { opacity: 1; }
+    45%, 55% { opacity: 0.8; }
+    50% { opacity: 0.6; }
+  }
+
+  /* Glowing Border */
+  .glow-border {
+    @apply relative;
+    border-radius: var(--radius);
+  }
+
+  .glow-border::before {
+    content: '';
+    @apply absolute inset-[-2px];
+    @apply rounded-[calc(var(--radius)+2px)];
+    @apply bg-gradient-to-r from-violet-500 via-fuchsia-500 to-pink-500;
+    @apply opacity-0 transition-opacity duration-500;
+    z-index: -1;
+    filter: blur(8px);
+  }
+
+  .glow-border:hover::before {
+    @apply opacity-100;
+    animation: glow-pulse 2s infinite;
+  }
+
+  @keyframes glow-pulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+  }
+
+  /* Status Indicators */
+  .status-live {
+    @apply relative inline-flex items-center gap-2;
+    @apply text-emerald-400 font-bold;
+  }
+
+  .status-live::before {
+    content: '';
+    @apply w-2 h-2 rounded-full;
+    @apply bg-emerald-400;
+    @apply shadow-[0_0_10px_rgba(52,211,153,0.8)];
+    animation: pulse-live 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes pulse-live {
+    0%, 100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.5;
+      transform: scale(1.3);
+    }
+  }
+
+  .status-sealed {
+    @apply text-violet-400;
+    text-shadow: 0 0 20px hsl(var(--crypto-violet) / 0.6);
+  }
+
+  .status-revealed {
+    @apply text-amber-400;
+    text-shadow: 0 0 20px hsl(var(--crypto-gold) / 0.6);
+  }
+
+  /* Countdown Display */
+  .countdown-digit {
+    @apply relative inline-block;
+    @apply text-7xl font-black tabular-nums;
+    @apply text-transparent bg-clip-text;
+    @apply bg-gradient-to-b from-violet-400 via-fuchsia-400 to-pink-500;
+    filter: drop-shadow(0 0 20px hsl(var(--crypto-violet) / 0.5));
+  }
+
+  /* Particle Grid Background */
+  .particle-bg {
+    @apply absolute inset-0 opacity-20;
+    background-image:
+      radial-gradient(circle at 20% 50%, hsl(var(--crypto-violet) / 0.3) 1px, transparent 1px),
+      radial-gradient(circle at 80% 80%, hsl(var(--crypto-cyan) / 0.3) 1px, transparent 1px),
+      radial-gradient(circle at 40% 20%, hsl(var(--crypto-magenta) / 0.3) 1px, transparent 1px);
+    background-size: 50px 50px, 80px 80px, 100px 100px;
+    background-position: 0 0, 40px 60px, 130px 270px;
+    animation: particle-drift 20s linear infinite;
+  }
+
+  @keyframes particle-drift {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(-50px, -50px); }
+  }
+
+  /* Scan Line Effect */
+  .scan-lines {
+    @apply absolute inset-0 pointer-events-none;
+    background: linear-gradient(
+      to bottom,
+      transparent 50%,
+      rgba(255, 255, 255, 0.02) 51%
+    );
+    background-size: 100% 4px;
+    animation: scan 8s linear infinite;
+  }
+
+  @keyframes scan {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(100%); }
+  }
+
+  /* NFT Image Frame */
+  .nft-frame {
+    @apply relative;
+    @apply rounded-2xl overflow-hidden;
+    @apply border-2 border-violet-500/30;
+    @apply shadow-[0_0_60px_rgba(168,85,247,0.3)];
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .nft-frame:hover {
+    transform: rotateY(5deg) rotateX(5deg);
+    @apply shadow-[0_0_80px_rgba(168,85,247,0.5)];
+  }
+
+  .nft-frame::after {
+    content: '';
+    @apply absolute inset-0;
+    @apply bg-gradient-to-tr from-violet-500/20 via-transparent to-fuchsia-500/20;
+    @apply opacity-0 transition-opacity duration-500;
+  }
+
+  .nft-frame:hover::after {
+    @apply opacity-100;
+  }
+
+  /* Bid Submission Animation */
+  @keyframes bid-submit {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.2); opacity: 0.8; }
+    100% { transform: scale(150); opacity: 0; }
+  }
+
+  .bid-particle {
+    @apply absolute w-4 h-4 rounded-full;
+    @apply bg-gradient-to-r from-violet-400 to-fuchsia-400;
+    animation: bid-submit 1s ease-out forwards;
+  }
+
+  /* Matrix Rain Effect */
+  .matrix-char {
+    @apply text-emerald-400 font-mono;
+    @apply opacity-0;
+    animation: matrix-fall 1s ease-out forwards;
+    text-shadow: 0 0 5px hsl(var(--crypto-emerald) / 0.8);
+  }
+
+  @keyframes matrix-fall {
+    0% {
+      transform: translateY(-20px);
+      opacity: 0;
+    }
+    50% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(0);
+      opacity: 0.7;
+    }
+  }
+
+  /* Lock Break Animation */
+  @keyframes lock-shake {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-5deg); }
+    75% { transform: rotate(5deg); }
+  }
+
+  @keyframes lock-break {
+    0% { transform: scale(1) rotate(0deg); opacity: 1; }
+    50% { transform: scale(1.2) rotate(10deg); }
+    100% { transform: scale(0) rotate(45deg); opacity: 0; }
+  }
+
+  .lock-breaking {
+    animation: lock-shake 0.5s ease-in-out 3, lock-break 0.5s ease-out 1.5s forwards;
+  }
+
+  /* Typography */
+  .display-title {
+    @apply text-7xl md:text-8xl lg:text-9xl font-black;
+    @apply tracking-tight leading-none;
+    @apply text-transparent bg-clip-text;
+    @apply bg-gradient-to-br from-violet-400 via-fuchsia-400 to-pink-500;
+    filter: drop-shadow(0 0 30px hsl(var(--crypto-violet) / 0.4));
+  }
+
+  .section-title {
+    @apply text-4xl md:text-5xl font-bold;
+    @apply text-transparent bg-clip-text;
+    @apply bg-gradient-to-r from-violet-400 to-fuchsia-400;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 12px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-background;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gradient-to-b from-violet-600 to-fuchsia-600;
+    @apply rounded-full;
+    @apply border-2 border-background;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply from-violet-500 to-fuchsia-500;
+  }
+}
+
+/* Utility Classes */
+@layer utilities {
+  .text-glow {
+    text-shadow:
+      0 0 10px currentColor,
+      0 0 20px currentColor,
+      0 0 40px currentColor;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+
+  .gradient-border {
+    @apply relative;
+  }
+
+  .gradient-border::before {
+    content: '';
+    @apply absolute inset-0 rounded-[inherit];
+    padding: 2px;
+    background: linear-gradient(135deg,
+      hsl(var(--crypto-violet)),
+      hsl(var(--crypto-magenta)),
+      hsl(var(--crypto-gold))
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+}
